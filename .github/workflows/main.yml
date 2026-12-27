@@ -35,6 +35,7 @@ jobs:
       - name: Build APK
         run: |
           cd extracted/ZaloQuickCall
+          printf "\nkotlin.jvm.target.validation.mode=warning\n" >> gradle.properties
           gradle --no-daemon assembleDebug
 
       - name: Upload APK
